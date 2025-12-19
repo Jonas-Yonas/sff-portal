@@ -67,7 +67,7 @@ export default function HomePage() {
 
   const stats = [
     { label: "Total Drivers", value: "12,847", change: "+12%" },
-    { label: "Active Loans", value: "₦4.2M", change: "+8%" },
+    { label: "Active Loans", value: "ETB 4.2M", change: "+8%" },
     { label: "Repayment Rate", value: "94.3%", change: "+2.1%" },
     { label: "Fuel Financed", value: "128,450L", change: "+15%" },
   ];
@@ -94,15 +94,15 @@ export default function HomePage() {
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
                 <h3 className="font-semibold mb-2">Quick Stats</h3>
                 <div className="space-y-2">
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span className="text-blue-200">System Uptime</span>
                     <span className="font-bold">99.9%</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-blue-200">AI Model Accuracy</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-blue-200">AI Model Accuracy </span>
                     <span className="font-bold">92.4%</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span className="text-blue-200">Active Sessions</span>
                     <span className="font-bold">142</span>
                   </div>
@@ -288,13 +288,13 @@ export default function HomePage() {
                   {
                     action: "Credit Approved",
                     user: "DRV-8923",
-                    amount: "₦15,000",
+                    amount: "ETB 15,000",
                     time: "10:24 AM",
                   },
                   {
                     action: "Repayment Received",
                     user: "DRV-4512",
-                    amount: "₦8,500",
+                    amount: "ETB 8,500",
                     time: "09:45 AM",
                   },
                   {

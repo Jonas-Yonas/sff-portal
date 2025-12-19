@@ -14,7 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 const statsData = [
   {
     title: "Total Loan Volume",
-    value: "₦4.2M",
+    value: "ETB 4.2M",
     change: "+8.2%",
     trend: "up",
     icon: DollarSign,
@@ -54,8 +54,8 @@ const statsData = [
   },
   {
     title: "Avg. Loan Size",
-    value: "₦29,500",
-    change: "+₦1,200",
+    value: "ETB 29,500",
+    change: "+ETB 1,200",
     trend: "up",
     icon: DollarSign,
     color: "teal",

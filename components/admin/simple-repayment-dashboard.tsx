@@ -33,7 +33,7 @@ export function SimpleRepaymentDashboard() {
           </div>
           <div className="bg-green-50 p-4 rounded-lg">
             <p className="text-sm text-green-700">Total Repaid</p>
-            <p className="text-2xl font-bold mt-1">₦3.2M</p>
+            <p className="text-2xl font-bold mt-1">ETB 3.2M</p>
             <p className="text-sm text-gray-600 mt-2">This month</p>
           </div>
           <div className="bg-amber-50 p-4 rounded-lg">
