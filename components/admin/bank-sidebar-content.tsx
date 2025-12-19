@@ -12,6 +12,9 @@ import {
   FileText,
   BarChart3,
   Building,
+  Shield,
+  FileCheck,
+  Percent,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -47,17 +50,36 @@ const navItems = [
   {
     title: "Credit Limits",
     href: "/admin/limits",
+    icon: Shield,
+    description: "Set max fuel per driver",
+  },
+  {
+    title: "Interest & Fees",
+    href: "/admin/fees",
+    icon: Percent,
+    description: "Configure service charges",
+  },
+  {
+    title: "Driver Approval",
+    href: "/admin/approval",
+    icon: FileCheck,
+    badge: "8",
+    description: "Approve or pause drivers",
+  },
+  {
+    title: "Analytics",
+    href: "/admin/analytics",
     icon: BarChart3,
+  },
+  {
+    title: "Bank Settings",
+    href: "/admin/settings",
+    icon: Settings,
   },
   {
     title: "Reports",
     href: "/admin/reports",
     icon: FileText,
-  },
-  {
-    title: "Settings",
-    href: "/admin/settings",
-    icon: Settings,
   },
 ];
 
