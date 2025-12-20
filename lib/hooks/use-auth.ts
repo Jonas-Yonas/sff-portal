@@ -81,6 +81,7 @@ export function useAuth() {
   const loginMutation = useMutation({
     mutationFn: authApi.login,
     onSuccess: (data: AuthResponse) => {
+      document.cookie = `token=${data.access_token}; path=/; max-age=86400`;
       localStorage.setItem("token", data.access_token);
 
       // Redirect based on role
@@ -98,6 +99,9 @@ export function useAuth() {
 
   // Logout function
   const logout = () => {
+    // Clear cookie
+    document.cookie = "token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+
     localStorage.removeItem("token");
     router.push("/login");
   };
