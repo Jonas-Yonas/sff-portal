@@ -85,11 +85,11 @@ export function useAuth() {
       localStorage.setItem("token", data.access_token);
 
       // Redirect based on role
-      if (data.user.role === "BANK_ADMIN") {
+      if (data.user.role === "BANK_ADMIN" || data.user.role === "BANKER") {
         router.push("/admin");
       } else if (data.user.role === "SUPER_ADMIN") {
         router.push("/super-admin");
-      } else if (data.user.role === "AGENT") {
+      } else if (data.user.role === "AGENT" || data.user.role === "DRIVER") {
         router.push("/agent");
       } else {
         router.push("/");
