@@ -81,6 +81,23 @@ export default function LoginPage() {
               </p>
             </div>
           </form>
+
+          <div className="text-center space-y-2">
+            <Button
+              variant="link"
+              asChild
+              className="text-blue-600 hover:text-blue-800"
+            >
+              <Link href="/">← Back to Home</Link>
+            </Button>
+
+            <p className="text-sm text-gray-600">
+              Don&apos;t have an account?{" "}
+              <Link href="/register" className="text-blue-600 hover:underline">
+                Sign up here
+              </Link>
+            </p>
+          </div>
         </CardContent>
       </Card>
     </div>
