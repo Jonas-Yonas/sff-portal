@@ -16,12 +16,13 @@ interface SignupData {
 }
 
 interface LoginData {
-  email: string;
+  email?: string;
+  username: string;
   password: string;
 }
 
 interface AuthResponse {
-  token: string;
+  access_token: string;
   user: {
     id: string;
     email: string;
@@ -65,11 +66,12 @@ export function useAuth() {
     mutationFn: authApi.signup,
     onSuccess: (data: AuthResponse) => {
       // Store token after signup
-      localStorage.setItem("token", data.token);
+      localStorage.setItem("token", data.access_token);
 
       // Auto-login after signup
       loginMutation.mutate({
         email: data.user.email,
+        username: data.user.username,
         password: "", // Password not needed if we have token
       });
     },
@@ -79,14 +81,14 @@ export function useAuth() {
   const loginMutation = useMutation({
     mutationFn: authApi.login,
     onSuccess: (data: AuthResponse) => {
-      localStorage.setItem("token", data.token);
+      localStorage.setItem("token", data.access_token);
 
       // Redirect based on role
-      if (data.user.role === "bank_admin") {
+      if (data.user.role === "BANK_ADMIN") {
         router.push("/admin");
-      } else if (data.user.role === "super_admin") {
+      } else if (data.user.role === "SUPER_ADMIN") {
         router.push("/super-admin");
-      } else if (data.user.role === "agent") {
+      } else if (data.user.role === "AGENT") {
         router.push("/agent");
       } else {
         router.push("/");

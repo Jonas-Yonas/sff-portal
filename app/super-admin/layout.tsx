@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import { SuperSidebar } from "@/components/super-admin/super-sidebar";
-import { Shield, Bell, Globe } from "lucide-react";
+import { Shield, Bell, Globe, Settings, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { MobileSuperSidebar } from "@/components/super-admin/mobile-super-sidebar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { SignOutButton } from "@/components/auth/signout-button";
 
 export const metadata: Metadata = {
   title: "Super Admin - Smart Fuel Financing",
@@ -65,17 +74,46 @@ export default function SuperAdminLayout({
                   </Badge>
                 </Button>
 
-                <div className="flex items-center space-x-3">
-                  <Avatar className="h-8 w-8">
-                    <AvatarFallback className="bg-purple-100 text-purple-700">
-                      SA
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="text-left">
-                    <p className="text-sm font-medium">System Administrator</p>
-                    <p className="text-xs text-gray-500">admin@kifiya.com</p>
-                  </div>
-                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      className="flex items-center space-x-3 p-2"
+                    >
+                      <Avatar className="h-8 w-8">
+                        <AvatarFallback className="bg-purple-100 text-purple-700">
+                          SA
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="text-left">
+                        <p className="text-sm font-medium">
+                          System Administrator
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          admin@kifiya.com
+                        </p>
+                      </div>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>
+                      <Settings className="mr-2 h-4 w-4" />
+                      <span>Settings</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <SignOutButton
+                        className="w-full justify-start"
+                        variant="ghost"
+                      >
+                        <LogOut className="mr-2 h-4 w-4" />
+                        Sign Out
+                      </SignOutButton>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </div>

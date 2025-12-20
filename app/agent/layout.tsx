@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import { AgentSidebar } from "@/components/agent/agent-sidebar";
-import { Car, Bell, MapPin } from "lucide-react";
+import { Car, Bell, MapPin, Settings, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { MobileAgentSidebar } from "@/components/agent/mobile-agent-sidebar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { SignOutButton } from "@/components/auth/signout-button";
 
 export const metadata: Metadata = {
   title: "Agent Portal - Smart Fuel Financing",
@@ -63,17 +72,44 @@ export default function AgentLayout({
                   </Badge>
                 </Button>
 
-                <div className="flex items-center space-x-3">
-                  <Avatar className="h-8 w-8">
-                    <AvatarFallback className="bg-green-100 text-green-700">
-                      AG
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="text-left">
-                    <p className="text-sm font-medium">Field Agent</p>
-                    <p className="text-xs text-gray-500">agent@kifiya.com</p>
-                  </div>
-                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      className="flex items-center space-x-3 p-2"
+                    >
+                      <Avatar className="h-8 w-8">
+                        <AvatarFallback className="bg-green-100 text-green-700">
+                          AG
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="text-left">
+                        <p className="text-sm font-medium">Field Agent</p>
+                        <p className="text-xs text-gray-500">
+                          agent@kifiya.com
+                        </p>
+                      </div>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel>Agent Account</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>
+                      <Settings className="mr-2 h-4 w-4" />
+                      <span>Agent Settings</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <SignOutButton
+                        className="w-full justify-start"
+                        variant="ghost"
+                      >
+                        <LogOut className="mr-2 h-4 w-4" />
+                        Sign Out
+                      </SignOutButton>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </div>

@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import { BankSidebar } from "@/components/admin/bank-sidebar";
 import { MobileSidebar } from "@/components/admin/mobile-sidebar";
-import { Building, Bell } from "lucide-react";
+import { Building, Bell, Settings, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { SignOutButton } from "@/components/auth/signout-button";
 
 export const metadata: Metadata = {
   title: "Bank Admin - Smart Fuel Financing",
@@ -62,17 +71,44 @@ export default function BankAdminLayout({
                   </Badge>
                 </Button>
 
-                <div className="flex items-center space-x-3">
-                  <Avatar className="h-8 w-8">
-                    <AvatarFallback className="bg-blue-100 text-blue-700">
-                      BA
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="text-left">
-                    <p className="text-sm font-medium">Bank Manager</p>
-                    <p className="text-xs text-gray-500">admin@cbe.com</p>
-                  </div>
-                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      className="flex items-center space-x-3 p-2"
+                    >
+                      <Avatar className="h-8 w-8">
+                        <AvatarFallback className="bg-green-100 text-green-700">
+                          AG
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="text-left">
+                        <p className="text-sm font-medium">Field Agent</p>
+                        <p className="text-xs text-gray-500">
+                          agent@kifiya.com
+                        </p>
+                      </div>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel>Agent Account</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>
+                      <Settings className="mr-2 h-4 w-4" />
+                      <span>Admin Settings</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <SignOutButton
+                        className="w-full justify-start"
+                        variant="ghost"
+                      >
+                        <LogOut className="mr-2 h-4 w-4" />
+                        Sign Out
+                      </SignOutButton>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </div>
