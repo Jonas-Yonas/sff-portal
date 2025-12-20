@@ -83,10 +83,8 @@ export default function BankAdminLayout({
                         </AvatarFallback>
                       </Avatar>
                       <div className="text-left">
-                        <p className="text-sm font-medium">Field Agent</p>
-                        <p className="text-xs text-gray-500">
-                          agent@kifiya.com
-                        </p>
+                        <p className="text-sm font-medium">Bank Agent</p>
+                        <p className="text-xs text-gray-500">bank@kifiya.com</p>
                       </div>
                     </Button>
                   </DropdownMenuTrigger>
